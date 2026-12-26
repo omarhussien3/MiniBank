@@ -4,10 +4,12 @@ package com.example.MiniBank.Controllers;
 import com.example.MiniBank.Entities.Account;
 import com.example.MiniBank.Service.AccountService;
 import lombok.RequiredArgsConstructor;
+import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 @RestController
 @RequestMapping("/Account")
@@ -38,4 +40,20 @@ public class AccountController {
     public Account updateAccount( @PathVariable Long id, @RequestBody Account account ) {
         return accountService.updateAccount(id, account);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteAccount(@PathVariable Long id) {
+        accountService.deleteAccount(id);
+    }
+
+    @PutMapping("/{id}/deposit")
+    public Account deposit(
+            @PathVariable Long id,
+            @RequestParam BigDecimal amount
+    ) {
+        return accountService.deposit(id, amount);
+    }
+
+
+
 }

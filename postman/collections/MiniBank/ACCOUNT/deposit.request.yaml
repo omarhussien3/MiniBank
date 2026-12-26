@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8080/Account/8/deposit?amount=250
+method: PUT
+queryParams:
+  amount: "250"
+order: 4000

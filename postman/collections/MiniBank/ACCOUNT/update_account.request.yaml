@@ -1,0 +1,22 @@
+$kind: http-request
+url: http://localhost:8080/Account/6
+method: PUT
+body:
+  type: json
+  content: " {\r
+
+    \        \"accountNumber\": 100010,\r
+
+    \        \"userName\": \"MO\",\r
+
+    \        \"password\": \"1234567\",\r
+
+    \        \"balance\": 5000\r
+
+    \    }"
+auth:
+  type: basic
+  credentials:
+    username: ""
+    password: ""
+order: 222

@@ -22,7 +22,7 @@ public class Account {
     @Column(nullable = false , unique = true)
     private long accountNumber;
 
-    @Column(nullable = false)
+    @Column(nullable = false , unique = true)
     private String userName;
 
     @Column(nullable = false, length = 255)

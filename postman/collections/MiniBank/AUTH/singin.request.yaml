@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8080/Auth/Signup
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"accountNumber\": 100044,\r
+
+    \    \"username\": \"mona\",\r
+
+    \    \"password\": \"12345\"\r
+
+    }"
+order: 1000

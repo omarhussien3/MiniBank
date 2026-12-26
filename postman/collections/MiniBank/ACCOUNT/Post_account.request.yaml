@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8080/Account
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"accountNumber\": 1000022,\r
+
+    \    \"userName\": \"huss\",\r
+
+    \    \"password\": \"1234569\",\r
+
+    \    \"balance\": 3000.00\r
+
+    }"
+auth:
+  type: basic
+order: 2000
