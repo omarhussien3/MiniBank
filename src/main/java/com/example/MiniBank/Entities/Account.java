@@ -1,0 +1,36 @@
+package com.example.MiniBank.Entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "Account")
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+public class Account {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false , unique = true)
+    private long accountNumber;
+
+    @Column(nullable = false)
+    private String userName;
+
+    @Column(nullable = false, length = 255)
+    private String password;
+
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal balance;
+
+
+}
