@@ -1,4 +1,4 @@
-package com.example.MiniBank.Service;
+package com.example.MiniBank.Security;
 
 import com.example.MiniBank.Entities.Account;
 import com.example.MiniBank.Repositories.AccountRepo;

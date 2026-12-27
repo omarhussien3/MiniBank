@@ -1,16 +1,15 @@
 package com.example.MiniBank.Controllers;
 
-
 import com.example.MiniBank.Entities.Account;
 import com.example.MiniBank.Service.AccountService;
 import lombok.RequiredArgsConstructor;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+
 @RestController
 @RequestMapping("/Account")
 @RequiredArgsConstructor
@@ -35,9 +34,8 @@ public class AccountController {
         return accountService.findById(id);
     }
 
-
     @PutMapping("/{id}")
-    public Account updateAccount( @PathVariable Long id, @RequestBody Account account ) {
+    public Account updateAccount(@PathVariable Long id, @RequestBody Account account) {
         return accountService.updateAccount(id, account);
     }
 
@@ -53,7 +51,4 @@ public class AccountController {
     ) {
         return accountService.deposit(id, amount);
     }
-
-
-
 }

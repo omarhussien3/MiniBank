@@ -10,8 +10,11 @@ import java.util.Optional;
 public interface AccountRepo extends JpaRepository<Account, Long> {
     Optional<Account> findByUserName(String userName);
 
+
     boolean existsByUserName(String userName);
 
     boolean existsByAccountNumber(long accountNumber);
+    Optional<Account> findByAccountNumber(long accountNumber);
+
 }
 

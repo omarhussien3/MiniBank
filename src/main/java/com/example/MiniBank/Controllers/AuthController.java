@@ -1,8 +1,8 @@
 package com.example.MiniBank.Controllers;
 
+import com.example.MiniBank.DTO.AuthResponse;
 import com.example.MiniBank.DTO.LoginRequest;
 import com.example.MiniBank.DTO.SignupRequest;
-import com.example.MiniBank.Entities.Account;
 import com.example.MiniBank.Service.AccountService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,22 +16,20 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/Auth")
 @RequiredArgsConstructor
 public class AuthController {
+
     private final AccountService accountService;
 
     @PostMapping("/Signup")
-    public ResponseEntity<Account> Signup(@RequestBody SignupRequest request) {
-
+    public ResponseEntity<AuthResponse> signup(@RequestBody SignupRequest request) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(accountService.signup(request));
     }
-    @PostMapping("/Login")
-    public ResponseEntity<Account> Login(@RequestBody LoginRequest request) {
 
+    @PostMapping("/Login")
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request) {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(accountService.login(request));
     }
-
-
 }

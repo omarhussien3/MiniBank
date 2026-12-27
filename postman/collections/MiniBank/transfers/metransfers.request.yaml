@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8080/api/me/transfers
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0chs}}"
+order: 2000

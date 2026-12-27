@@ -1,5 +1,6 @@
 package com.example.MiniBank.Entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,18 +20,16 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false , unique = true)
+    @Column(nullable = false, unique = true)
     private long accountNumber;
 
-    @Column(nullable = false , unique = true)
+    @Column(nullable = false, unique = true)
     private String userName;
 
+    @JsonIgnore
     @Column(nullable = false, length = 255)
     private String password;
 
-
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal balance;
-
-
 }
