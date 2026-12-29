@@ -9,6 +9,9 @@ import com.example.MiniBank.Repositories.AccountRepo;
 import com.example.MiniBank.Repositories.TransferRepo;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -82,9 +85,8 @@ public class TransferService {
                 savedTransfer.getId(),
                 savedTransfer.getDate()
         );
-    }
-
-    public List<TransferHistoryResponse> getMyTransfers() {
+    }@Transactional
+    public Page<TransferHistoryResponse> getMyTransfers(int page, int size) {
 
         String username = SecurityContextHolder.getContext()
                 .getAuthentication()
@@ -153,6 +155,21 @@ public class TransferService {
                 ).reversed()
         );
 
-        return history;
+        int start = page * size;
+        int end = Math.min(start + size, history.size());
+
+        List<TransferHistoryResponse> pageContent;
+
+        if (start >= history.size()) {
+            pageContent = new ArrayList<>();
+        } else {
+            pageContent = history.subList(start, end);
+        }
+
+        return new org.springframework.data.domain.PageImpl<>(
+                pageContent,
+                PageRequest.of(page, size),
+                history.size()
+        );
     }
 }
